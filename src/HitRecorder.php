@@ -82,6 +82,12 @@ final class HitRecorder
         return is_string($header) && preg_match('/^[A-Z]{2}$/', $header) === 1 ? $header : null;
     }
 
+    /** What the limit counts by: like the visitor hash it changes every day, the address itself is never stored. */
+    public static function limitKey(App $app): string
+    {
+        return self::visitorHash($app, '');
+    }
+
     private static function visitorHash(App $app, string $userAgent): string
     {
         $secret = @file_get_contents((string) ($app->config['app']['secret_key'] ?? ''));
