@@ -293,6 +293,9 @@ check('StatQuery::conversion(): null when this installation has neither an Order
 $pdo->exec("INSERT INTO orders (id, buyer_id, provider_id, offer_id, flow, state, state_actor, buyer_name, provider_name, offer_title, total, currency, locale, created_at, updated_at)
     VALUES (1, 1, 1, 1, 'sale', 'paid', 'system', 'Buyer', 'Seller', 'Offer', 1000, 'EUR', 'de', '" . $today . " 10:00:00', '" . $today . " 10:00:00')");
 
+$limitKey = Modulento\Stat\HitRecorder::limitKey($app);
+check('the limit counts by a daily hash, never by the address itself', preg_match('/^[0-9a-f]{16}$/', $limitKey) === 1 && !str_contains($limitKey, '203'));
+
 // --- ChartGeometry: pure coordinate math, no database needed -------------------
 $series = [
     ['day' => '2026-01-01', 'views' => 0, 'visitors' => 0],
