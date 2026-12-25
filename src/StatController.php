@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Modulento\Stat;
 
 use Modulento\Core\Controller\Controller;
+use Modulento\Core\Support\ClientIp;
+use Modulento\Core\Support\RateLimiter;
 
 final class StatController extends Controller
 {
@@ -25,11 +27,12 @@ final class StatController extends Controller
      */
     public function hit(array $params): void
     {
-        $body = json_decode((string) file_get_contents('php://input'), true);
+        $body = json_decode((string) file_get_contents('php://input', false, null, 0, 8192), true);
         $path = is_array($body) && is_string($body['path'] ?? null) ? $body['path'] : null;
         $referrer = is_array($body) && is_string($body['referrer'] ?? null) ? $body['referrer'] : null;
 
-        if ($path !== null) {
+        // Far more than a person reads; keeps a script from filling the table.
+        if ($path !== null && !(new RateLimiter($this->app->db))->hit('stat-hit', ClientIp::key(), 300, 600)) {
             HitRecorder::record($this->app, $path, (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), $referrer);
         }
 
