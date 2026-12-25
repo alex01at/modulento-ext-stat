@@ -42,6 +42,9 @@
 .stat-legend { display: flex; gap: 1rem; margin: 0 0 .75rem; font-size: .85rem; color: var(--muted); list-style: none; padding: 0; }
 .stat-legend li { display: flex; align-items: center; gap: .4rem; }
 .stat-legend .swatch { width: .7rem; height: .7rem; border-radius: 50%; display: inline-block; }
+.stat-legend .swatch-1 { background: var(--stat-series-1); }
+.stat-legend .swatch-2 { background: var(--stat-series-2); }
+.stat-legend .swatch-3 { background: var(--stat-series-3); }
 
 .stat-figure { display: grid; gap: .4rem; }
 .stat-figure-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem; font-size: .9rem; }

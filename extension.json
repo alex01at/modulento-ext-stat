@@ -1,7 +1,7 @@
 {
     "id": "stat",
     "name": "Statistik",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "requires": "0.78.0",
     "api": 1,
     "type": "addon",
