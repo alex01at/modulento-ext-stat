@@ -42,12 +42,14 @@ jobs:
           (cd stage && zip -q -r -X "../dist/modulento-ext-bookmark-$VERSION.zip" .)
           (cd dist && sha256sum "modulento-ext-bookmark-$VERSION.zip" > "modulento-ext-bookmark-$VERSION.zip.sha256")
 
-      - name: Publish GitHub Release
+      - name: Create the GitHub Release as a draft
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
+          # A draft until it is signed: see .github/scripts/release-sign.php in the core repository.
           gh release create "$GITHUB_REF_NAME" \
+            --draft \
             "dist/modulento-ext-bookmark-$VERSION.zip" \
             "dist/modulento-ext-bookmark-$VERSION.zip.sha256" \
             --title "Bookmark $VERSION" \
