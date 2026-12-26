@@ -5,6 +5,7 @@ declare(strict_types=1);
 return [
     'stat.permission.view' => 'View statistics',
     'stat.admin.menu' => 'Statistics',
+    'stat.admin.card' => 'Visitors, page views & sources',
     'stat.nav.account' => 'My statistics',
 
     'stat.title' => 'Statistics',

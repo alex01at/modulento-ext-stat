@@ -5,6 +5,7 @@ declare(strict_types=1);
 return [
     'stat.permission.view' => 'Statistik einsehen',
     'stat.admin.menu' => 'Statistik',
+    'stat.admin.card' => 'Besucher, Aufrufe & Herkunft',
     'stat.nav.account' => 'Meine Statistik',
 
     'stat.title' => 'Statistik',

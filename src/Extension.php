@@ -36,6 +36,10 @@ final class Extension implements ExtensionContract
 
         $registrar->bodyScript('@stat/script_tag.twig');
         $registrar->adminMenu('stat.admin.menu', '/admin/stat', 'stat.view', 'system');
+        // The line on the admin dashboard's card; a core before 1.2.0 has no cards.
+        if (method_exists($registrar, 'adminDashboardCard')) {
+            $registrar->adminDashboardCard('/admin/stat', 'stat.admin.card');
+        }
         $registrar->accountLink('stat.nav.account', '/account/stats', fn (App $app): bool
             => $app->providers->findByAccount((int) ($app->auth->account()['id'] ?? 0)) !== null);
 
